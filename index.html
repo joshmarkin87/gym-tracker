@@ -672,7 +672,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 // The app counts quick restarts. If it keeps closing within seconds of opening, the next start shows a rescue screen
 // instead (save a backup, get the latest version, or open it anyway) with the last start-up step it reached and any
 // error, so a screenshot says what went wrong. Errors after start show in a small bar instead of failing silently.
-const SFV='2f84fe1f8a',SFB=+'1795288762'||0,sfT0=Date.now();
+const SFV='ddc77f1ed8',SFB=+'1796096817'||0,sfT0=Date.now();
 const sfGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},sfSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const sfPrev=sfGet('gym-sa-step'),sfB=sfGet('gym-sa-boot');
 let sfGo=false;try{sfGo=sessionStorage.getItem('gym-sa-go')==='1';sessionStorage.removeItem('gym-sa-go')}catch(e){}
@@ -1606,7 +1606,7 @@ const av=A('c'),tg=n?fdTgtAt(fd):pn.cal,ap=A('p'),pg=pn.prot,af=A('fb'),fg=fbGoa
 const tiles=`<div class="wk">${T(av!=null?fmt(av):'-','Avg calories'+(tg!=null?', target '+fmt(tg):''),d==null?'':on?'up':'dn')+T(n+'/7','Days logged',n>=5?'':'dn')+T(ap!=null?Math.round(ap)+' g':'-','Avg protein'+(pg?', goal '+pg+' g':''),ap==null||!pg?'':ap>=pg?'up':ap<pg*.9?'dn':'')+T(acb!=null?Math.round(acb)+' g':'-','Avg carbs'+(cbg?', goal '+cbg+' g':''))+T(afa!=null?Math.round(afa)+' g':'-','Avg fat'+(fag?', goal '+fag+' g':''))+T(af!=null?Math.round(af)+' g':'-','Avg fiber'+(fg?', goal '+fg+' g':''),af!=null&&fg&&af>=fg?'up':'')}</div>`;
 const ln=d==null?'':on?`<p class="hint up">On target: ${fmt(av)} cal a day against your ${fmt(tg)} target.</p>`:`<p class="hint dn">${fmt(Math.abs(d))} cal a day ${d>0?'over':'under'} your ${fmt(tg)} target.</p>`,lw=d==null?'':on?'The weekly check-in counts within 150 as on target.':'The weekly check-in counts within 150 as on target, so a week like this doesn’t test the plan.';
 const n5=n&&n<5?'<p class="hint dn">Log at least 5 days a week so the weekly check-in can judge your plan.</p>':'',nt=[lw,fg?'Fiber goal: 14 g per 1,000 cal of your plan (National Academies, Dietary Reference Intakes).':'',n&&af==null?'Fiber shows once it comes in with your sync.':''].filter(Boolean).join(' ');
-return `<section class="ex" id="fdwk"><h2>${window.__SA?'Last 7 days':'This week'}</h2>${tiles}<p class="hint" style="margin:-.5rem 0 .4rem">Last 7 days, ${E(wkRange(s,e))}${tn?', including today.':'. '+(fdLate()?'Today’s food counts once your evening sync brings it in.':'Today’s food counts after 10 pm.')}</p>${ln}${n5}${why('fdwk','<p class="hint">'+E(nt)+'</p>')}</section>`}
+return `<section class="ex" id="fdwk"><h2>${window.__SA?'Last 7 days':'This week'}</h2>${tiles}<p class="hint" style="margin:-.5rem 0 .4rem">Last 7 days, ${E(wkRange(s,e))}${tn?', including today.':'. '+(fdLate()?'Today’s food counts once your evening sync brings it in.':'Today’s food counts after 10 pm.')}</p>${window.__SA?p157Tg(fd):''}${ln}${n5}${why('fdwk','<p class="hint">'+E(nt)+'</p>')}</section>`}
 // ---- maintenance over time: the food-based maintenance as it stood at the end of each weigh-in week (fdMaint's window
 // of up to the last 4 weigh-in weeks and its pace), mtRng's range as a band, the plan's calories that week as a line
 function mtSeries(){const ws=wtStats();if(!ws)return[];const wa=ws.wa,L=planT(),ph=phase(),td=today(),o=[];if(window.__SA&&wa&&wa.length){for(let t=addD(td,-83);t<=td;t=addD(t,1)){const m=p147Roll(ws,t);if(!m||m.pace==null||m.n<MT_N)continue;const R=mtRng(m,(m.avg+(-m.pace)*500+(m.st||0)));o.push({t,v:R.v,lo:R.lo,hi:R.hi,n:m.n,pc:L&&t>=ph.since?Math.round(ciTgt([{t}],L)):null})}return o}
@@ -3820,7 +3820,7 @@ try{await flush()}catch(e){}
 if((su.sex==='f')!==FEM){lsSet(LK,S);location.reload();return}
 render();window.scrollTo(0,0);say(window.__SA?'All set. Sync with Apple Health to bring in today’s weigh-in.':'All set. Log today’s weight to get started.')}
 // ===== Standalone: app version, updates, evening sync time =====
-const APP_V={h:'2f84fe1f8a',d:'Nov 21, 2026 at 2:19 PM',b:+'1795288762'||0};
+const APP_V={h:'ddc77f1ed8',d:'Nov 30, 2026 at 10:46 PM',b:+'1796096817'||0};
 let updAvail=null,updMsg='',updBusy=false;
 const evH=()=>{const v=+(S.prof&&S.prof.ev);return [18,19,20,21].includes(v)?v:20},evT=()=>(evH()-12)+' pm';
 // standalone: today's food only after 10 pm (Lose It files snacks at 10 pm); hkFdIn: an evening paste after then
@@ -5216,6 +5216,10 @@ return `<div class="hint dn p3sl" style="margin:.2rem 0 .5rem">Slipping in the S
 function p7Y(t){return typeof t==='string'&&/^\d{4}-/.test(t)&&t.slice(0,4)!==today().slice(0,4)}
 // SW-10: a range ("Oct 15–21"), with the end's year when it isn't this year; across a new year each end carries its own
 // year when it isn't this year ("Dec 28, 2026–Jan 3")
+// p157a: when the calorie target changed inside the week card's 7 days, say so (its targets average each day's own)
+function p157Tg(fd){const L=planT0();if(!L||!fd||fd.length<2)return '';const v=fd.filter(x=>x&&x.t).map(x=>({t:x.t,c:Math.round(tgtOn(x.t,L))})).sort((a,b)=>a.t<b.t?-1:1);
+let k=-1;for(let i=1;i<v.length;i++)if(v[i].c!==v[i-1].c)k=i;if(k<0)return '';const f=t=>new Date(t+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+return '<p class="hint">Your target changed on '+f(v[k].t)+' ('+fmt(v[k-1].c)+' → '+fmt(v[k].c)+' cal), so this week’s targets average each day’s own. From '+f(addD(v[k].t,6))+' they match your plan.</p>'}
 function p7Rg(s,e){const d=t=>new Date(t+'T12:00:00'),f=t=>d(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}),ys=String(s).slice(0,4),ye=String(e).slice(0,4);if(ys!==ye)return f(s)+(p7Y(s)?', '+ys:'')+'–'+f(e)+(p7Y(e)?', '+ye:'');return f(s)+'–'+(d(s).getMonth()===d(e).getMonth()?d(e).getDate():f(e))+(p7Y(e)?', '+ye:'')}
 // SW-15: the Goal line with last time's warm-ups first, as Last time shows them, so "set 4" counts the same rows as the
 // card and Fill; then each working set's goal
